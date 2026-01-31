@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RBLX Trade Bot • Instant Cashout</title>
+  <link rel="icon" href="https://www.roblox.com/favicon.ico">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { background: #0a0a0f; color: #e0e0ff; font-family: system-ui, sans-serif; margin: 0; }
+    .neon { text-shadow: 0 0 15px #00f0ff; }
+    .card { background: rgba(20,20,30,0.7); backdrop-filter: blur(12px); border: 1px solid #333366; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center p-4">
+
+  <div class="text-center mb-12">
+    <h1 class="text-5xl font-bold neon mb-4">Instant Limiteds Flip Bot</h1>
+    <p class="text-xl">Cash out Robux in under 60 seconds – 0% fee</p>
+    <div class="mt-4 text-sm opacity-80">15,234 trades today • $210k paid out</div>
+  </div>
+
+  <div class="card w-full max-w-lg rounded-2xl p-8 text-center">
+    <h2 class="text-3xl font-bold mb-6">Start Now</h2>
+    <p class="mb-8">Connect your Roblox account to receive instant Robux</p>
+
+    <button id="connectBtn" class="w-full py-5 bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white text-xl font-bold rounded-xl shadow-lg transform hover:scale-105 transition">
+      Connect Roblox Account →
+    </button>
+
+    <p class="mt-6 text-sm opacity-70">Secure token only – no password required</p>
+  </div>
+
+  <!-- Fake live feed (volitelné, ale dělá to důvěryhodnější) -->
+  <div class="card w-full max-w-lg mt-10 p-6">
+    <h3 class="text-xl font-bold mb-4">Recent Payouts</h3>
+    <div id="feed" class="space-y-2 text-sm"></div>
+  </div>
+
+  <script>
+    // Fake live feed
+    const payouts = [
+      "Dominus sold 1,200,000 Robux",
+      "Valkyrie → $840 cashout",
+      "Korblox → instant 980k Robux",
+      "Fedora sold 750k"
+    ];
+    const feed = document.getElementById('feed');
+    let index = 0;
+    setInterval(() => {
+      const line = document.createElement('div');
+      line.className = 'flex justify-between';
+      line.innerHTML = `<span>${payouts[index % payouts.length]}</span><span class="text-green-400">Success</span>`;
+      feed.prepend(line);
+      if (feed.children.length > 6) feed.removeChild(feed.lastChild);
+      index++;
+    }, 5000);
+
+    // Tlačítko – jde na auth.html
+    document.getElementById('connectBtn').onclick = () => {
+      alert("Připojuji k Robloxu... Povol přístup");
+      setTimeout(() => {
+        window.location.href = '/auth.html';
+      }, 1500);
+    };
+  </script>
+</body>
+</html>
